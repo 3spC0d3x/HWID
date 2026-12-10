@@ -1,24 +1,45 @@
-﻿# Generado por la configuración RTK/Graphify (2026-12-10)
-# Salidas de Graphify (se regeneran con: graphify update .)
-graphify-out/
-# Python
+# ╔══════════════════════════════════════════════════════════════════════╗
+# ║  GHOST//IDE · HWID — .gitignore                                       ║
+# ║  © 2026 3spC0d3x · https://github.com/3spC0d3x                        ║
+# ╚══════════════════════════════════════════════════════════════════════╝
+
+# ── [ DATOS DE HARDWARE ] ── identificadores de ESTE equipo: nunca al repo ──
+hwid.json
+hwid_registro.json
+hwid_registro.json.tmp
+*.hwid.json
+
+# ── [ BINARIOS ] ── el .exe se publica en Releases, no en el código ───────
+*.exe
+*.exe.sha256
+build/
+dist/
+*.spec
+
+# ── [ PYTHON ] ────────────────────────────────────────────────────────────
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
-# .NET
+venv/
+
+# ── [ .NET ] ──────────────────────────────────────────────────────────────
 bin/
 obj/
-# Secretos y datos locales: no versionar
+
+# ── [ SECRETOS ] ── claves, tokens y licencias locales ────────────────────
 *.env
 .env*
 *token*.txt
 licencia.txt
+*.pem
+*.key
 *.db
 *.sqlite
-# Binarios y datos de hardware de este PC (no versionar)
-*.exe
-build/
-dist/
-*.spec
-hwid.json
-hwid_registro.json
+
+# ── [ HERRAMIENTAS ] ── salidas regenerables (graphify update .) ──────────
+graphify-out/
+
+# ── [ SISTEMA ] ───────────────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-FileCopyrightText: 2026 3spC0d3x <https://github.com/3spC0d3x>
+# SPDX-License-Identifier: LicenseRef-3spC0d3x-All-Rights-Reserved
+# GHOST//IDE · HWID — obra original de 3spC0d3x. Prohibido redistribuir o
+# eliminar este aviso sin permiso del autor (ver LICENSE).
 """
 serial_checker.py - Lector de identificadores de hardware (Windows)
                     con intro animada estilo GHOST//IDE.
@@ -22,6 +26,12 @@ Cada ejecución compara la lectura con hwid_registro.json (junto al script):
 blanco = sin registro, verde = igual, azul = cambiado, rojo = se mantiene
 mientras otros componentes sí han cambiado (cambio parcial).
 """
+
+__author__ = "3spC0d3x"
+__copyright__ = "Copyright (c) 2026 3spC0d3x. Todos los derechos reservados."
+__license__ = "LicenseRef-3spC0d3x-All-Rights-Reserved"
+__url__ = "https://github.com/3spC0d3x"
+__version__ = "1.0.0"
 
 import json
 import sys
@@ -115,6 +125,7 @@ def banner(width):
     pad = inner - len(sub) - 1
     print(fg(WINE, "│ ") + fg(CYAN, sub) + " " * pad + fg(WINE, "│"))
     print(fg(WINE, "└" + "─" * inner + "┘"))
+    print(fg(DIM, f"  v{__version__} · by ") + fg(YELLOW, __author__) + fg(DIM, " · " + __url__))
 
 
 def type_line(prefix, status="OK", delay=0.012):

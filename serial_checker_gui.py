@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-FileCopyrightText: 2026 3spC0d3x <https://github.com/3spC0d3x>
+# SPDX-License-Identifier: LicenseRef-3spC0d3x-All-Rights-Reserved
+# GHOST//IDE · HWID — obra original de 3spC0d3x. Prohibido redistribuir o
+# eliminar este aviso sin permiso del autor (ver LICENSE).
 """
 serial_checker_gui.py - Interfaz de ventana estilo GHOST//IDE para serial_checker.
 
@@ -13,6 +17,12 @@ Uso:
     pythonw serial_checker_gui.py             # con pantalla de arranque animada
     pythonw serial_checker_gui.py --no-anim   # sin animaciones
 """
+
+__author__ = "3spC0d3x"
+__copyright__ = "Copyright (c) 2026 3spC0d3x. Todos los derechos reservados."
+__license__ = "LicenseRef-3spC0d3x-All-Rights-Reserved"
+__url__ = "https://github.com/3spC0d3x"
+__version__ = "1.0.0"
 
 import json
 import os
@@ -110,7 +120,7 @@ def value_text(info, key):
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("GHOST//IDE · Hardware Serial Scanner")
+        root.title(f"GHOST//IDE · HWID v{__version__} — by {__author__}")
         root.configure(bg=BG)
         root.geometry("980x720")
         root.minsize(560, 520)
@@ -439,8 +449,11 @@ class App:
         c.create_rectangle(x1 + 14, 28, x1 + 22, 36, fill=col, outline=col, tags="fg")
         end = self.title_text(x1 + 34, 32, 17)
         if w >= 640:
-            c.create_text(end + 16, 33, text="HARDWARE SERIAL SCANNER", anchor="w", fill=MUT,
+            c.create_text(end + 16, 27, text="HARDWARE SERIAL SCANNER", anchor="w", fill=MUT,
                           font=(self.f_mono, 8), tags="fg")
+            c.create_text(end + 16, 40, text="BY ", anchor="w", fill=MUT, font=(self.f_mono, 8), tags="fg")
+            c.create_text(end + 16 + tkfont.Font(family=self.f_mono, size=8).measure("BY "), 40, text=__author__,
+                          anchor="w", fill=YELLOW, font=(self.f_mono, 8, "bold"), tags="fg")
         c.create_text(x2 - 22, 33, text=status, anchor="e", fill=col, font=(self.f_mono, 9, "bold"), tags="fg")
         if w >= 520:
             c.create_text(x2 - 22 - tkfont.Font(family=self.f_mono, size=9, weight="bold").measure(status) - 10,
@@ -481,6 +494,8 @@ class App:
         self.title_text(x1 + 22, y1 + 62, 30)
         c.create_text(x1 + 24, y1 + 94, text="HARDWARE SERIAL SCANNER", anchor="w", fill=CYAN,
                       font=(self.f_mono, 10), tags="fg")
+        c.create_text(x2 - 24, y1 + 22, text=f"v{__version__} · BY {__author__}", anchor="e", fill=YELLOW,
+                      font=(self.f_mono, 8, "bold"), tags="fg")
         c.create_line(x1 + 22, y1 + 114, x2 - 22, y1 + 114, fill=LINE2, tags="fg")
 
         # líneas de arranque tecleadas
@@ -725,7 +740,8 @@ class App:
         self.button(bx, y, "GUARDAR JSON", self.save_json, "save_json")
         y += 48
         self.c.create_text(x1, y, anchor="w", fill=MUT, font=(self.f_mono, 8), tags="fg",
-                           text="SOLO CONSULTA · NO MODIFICA EL SISTEMA")
+                           text=f"SOLO CONSULTA · NO MODIFICA EL SISTEMA  ·  © 2026 {__author__} · "
+                                f"{__url__.replace('https://', '')}")
         return y + 10
 
     def draw_json(self, x1, x2, y):

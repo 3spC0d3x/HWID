@@ -10,6 +10,9 @@ El modelo de amenaza y el estado general están en `README.md` (no duplicar aqu�
 ## Decisiones técnicas
 - 2026-12-10: `*.exe`, `build/`, `dist/`, `hwid.json`, `hwid_registro.json`
   excluidos de git (binarios y datos de hardware personales).
+- 2026-12-10: autoría 3spC0d3x: LICENSE (todos los derechos reservados), NOTICE.md,
+  SECURITY.md, cabeceras SPDX, crédito en la ventana, metadatos del .exe
+  (version_info.txt) y HWID.exe.sha256 generado por build-exe.cmd.
 
 ## Convenciones
 - Sin dependencias externas (tkinter de la librería estándar).
