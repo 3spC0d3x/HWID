@@ -1,0 +1,17 @@
+﻿# Generado por la configuración RTK/Graphify (2026-12-10)
+# Salidas de Graphify (se regeneran con: graphify update .)
+graphify-out/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# .NET
+bin/
+obj/
+# Secretos y datos locales: no versionar
+*.env
+.env*
+*token*.txt
+licencia.txt
+*.db
+*.sqlite
