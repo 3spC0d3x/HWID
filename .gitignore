@@ -15,3 +15,10 @@ obj/
 licencia.txt
 *.db
 *.sqlite
+# Binarios y datos de hardware de este PC (no versionar)
+*.exe
+build/
+dist/
+*.spec
+hwid.json
+hwid_registro.json
