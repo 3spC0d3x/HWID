@@ -8,6 +8,8 @@ Todos los cambios importantes de HWID. Formato basado en [Keep a Changelog](http
 ### Añadido
 - 12 pruebas unitarias con datos inventados (`tests/`): fórmula del HWID fija, registro nuevo/igual/parcial/cambiado, aceptar cambios, registro corrupto.
 - GitHub Actions en Windows (Python 3.10 y 3.13): compila, pasa las pruebas y hace una lectura real en la máquina de GitHub sin mostrar los valores. Insignia en el README.
+- README en inglés (la versión en español pasa a `README.es.md`).
+- Análisis de seguridad con CodeQL y actualizaciones de Dependabot para las GitHub Actions.
 
 ## [1.0.0] - 2026-12-10
 
