@@ -8,6 +8,7 @@
   <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="plataforma" src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20ONLY-55f6ff?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/HWID/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/HWID/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
   <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-ff405c?style=for-the-badge&labelColor=0a0c12">
 </p>
 
@@ -59,7 +60,7 @@ Si hay cambios, el registro anterior **se conserva** hasta que lo aceptes
 
 > ⚠️ `hwid_registro.json` contiene identificadores de **tu** equipo. No lo compartas ni lo subas.
 
-## ▌ `04` · USO
+## ▌ `04` · CÓMO SE USA
 
 **Ejecutable** — descarga `HWID.exe` desde [**Releases**](../../releases) y dale doble clic.
 
@@ -74,6 +75,10 @@ python  serial_checker.py --aceptar    # fija la lectura actual como registro
 ```
 
 **Compilar el .exe** — doble clic en `build-exe.cmd` → genera `HWID.exe` y `HWID.exe.sha256`.
+
+**Pruebas** — `python -m unittest discover -s tests -v` (datos inventados, nunca tu hardware). Se ejecutan solas
+en **GitHub Actions** (Windows) con cada cambio, junto con una lectura real en la máquina de GitHub; la insignia
+**TESTS** de arriba muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
 
 ## ▌ `05` · AUTORÍA Y VERIFICACIÓN
 

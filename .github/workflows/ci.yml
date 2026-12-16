@@ -1,0 +1,42 @@
+# GHOST//IDE · HWID — CI · © 2026 3spC0d3x
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Windows · Python ${{ matrix.python }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compilar el código
+        run: python -m py_compile serial_checker.py serial_checker_gui.py
+      - name: Pruebas unitarias (datos inventados)
+        run: python -m unittest discover -s tests -v
+      - name: Lectura real en la máquina de GitHub (sin mostrar los valores)
+        shell: pwsh
+        run: |
+          $out = python serial_checker.py --json --no-anim
+          if ($LASTEXITCODE -ne 0) { throw "serial_checker.py terminó con error" }
+          $j = $out | Out-String | ConvertFrom-Json
+          foreach ($k in "HWID_stable", "HWID_full") {
+            if ($j.$k -notmatch '^[0-9a-f]{64}$') { throw "$k no es un SHA-256 válido" }
+          }
+          if ($j.registro.mode -ne "new") { throw "En una máquina limpia el registro debería ser nuevo" }
+          "OK: HWID calculado (64 hex), $(@($j.Disk_Serials).Count) disco(s), $(@($j.MAC_Addresses).Count) MAC(s)"

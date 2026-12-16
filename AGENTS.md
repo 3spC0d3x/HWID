@@ -19,7 +19,8 @@ HWID. No se construyen spoofers ni herramientas de evasión.
 ## Cómo se ejecuta y prueba
 - Consola: `py -3 serial_checker.py --no-anim --json`
 - Sintaxis: `py -3 -m py_compile serial_checker.py serial_checker_gui.py`
-- No hay tests automáticos.
+- Tests: `py -3 -m unittest discover -s tests -v` (datos inventados). CI en
+  GitHub Actions (`.github/workflows/ci.yml`, Windows).
 
 ## Contexto con Graphify
 - `graphify query "<pregunta>" --budget 800`
