@@ -1,16 +1,19 @@
 <!-- © 2026 3spC0d3x · GHOST//IDE · HWID — obra original, ver LICENSE -->
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//IDE · HWID — Hardware Serial Scanner by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.es.svg">
+    <img src="assets/banner.es.svg" alt="HWID — Hardware Serial Scanner, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="plataforma" src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20ONLY-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/HWID/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/HWID/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/HWID/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/HWID/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="versión" src="https://img.shields.io/badge/VERSION-1.0.0-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="plataforma" src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20ONLY-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/HWID/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/HWID/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/HWID/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/HWID/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
@@ -19,7 +22,7 @@
 
 ---
 
-## ▌ `01` · QUÉ ES
+## `01 /` Qué es
 
 **HWID** lee los identificadores de hardware de un equipo Windows y calcula una huella
 **SHA-256** lista para anclar licencias al hardware. Cada ejecución se compara con la anterior
@@ -32,7 +35,7 @@ y te marca, por colores, qué ha cambiado.
   <sub><code>CAPTURA CON DATOS DE EJEMPLO</code></sub>
 </p>
 
-## ▌ `02` · QUÉ LEE
+## `02 /` Qué lee
 
 | Componente | Fuente | Entra en el HWID |
 |---|---|---|
@@ -47,7 +50,7 @@ y te marca, por colores, qué ha cambiado.
 - **`HWID_stable`** = CPU + placa + SMBIOS UUID + MachineGuid → recomendado para licencias.
 - **`HWID_full`** = estable + discos + MACs → más único, pero cambia si cambias disco o tarjeta de red.
 
-## ▌ `03` · REGISTRO Y COLORES
+## `03 /` Registro y colores
 
 Cada ejecución compara la lectura con `hwid_registro.json` (junto al programa):
 
@@ -63,7 +66,7 @@ Si hay cambios, el registro anterior **se conserva** hasta que lo aceptes
 
 > ⚠️ `hwid_registro.json` contiene identificadores de **tu** equipo. No lo compartas ni lo subas.
 
-## ▌ `04` · CÓMO SE USA
+## `04 /` Cómo se usa
 
 **Ejecutable** — descarga `HWID.exe` desde [**Releases**](../../releases) y dale doble clic.
 
@@ -83,7 +86,7 @@ python  serial_checker.py --aceptar    # fija la lectura actual como registro
 en **GitHub Actions** (Windows) con cada cambio, junto con una lectura real en la máquina de GitHub; la insignia
 **TESTS** de arriba muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
 
-## ▌ `05` · AUTORÍA Y VERIFICACIÓN
+## `05 /` Autoría y verificación
 
 HWID es obra original de **[3spC0d3x](https://github.com/3spC0d3x)**. La única fuente oficial es
 su perfil de GitHub. Para comprobar que tienes una copia legítima:
@@ -97,7 +100,7 @@ su perfil de GitHub. Para comprobar que tienes una copia legítima:
 
 Más detalles en [`NOTICE.md`](NOTICE.md) y [`SECURITY.md`](SECURITY.md).
 
-## ▌ `06` · CONTEXTO Y HOJA DE RUTA
+## `06 /` Contexto y hoja de ruta
 
 Proyecto **defensivo**: probar y blindar un sistema de licencias anclado a HWID. Un bloqueo
 100 % en cliente no es infalible (hooks a WMI/registro, parcheo de la comparación, clonado del
@@ -117,7 +120,7 @@ almacén local), así que la estrategia combina:
 
 > No es, ni será, un *spoofer* ni una herramienta de evasión.
 
-## ▌ `07` · ESTILO GHOST//IDE
+## `07 /` Estilo GHOST//IDE
 
 | Token | Color | Uso |
 |---|---|---|
